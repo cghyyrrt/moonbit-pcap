@@ -1,21 +1,21 @@
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$sourceRoots = @(
-  (Join-Path $repoRoot 'src'),
-  (Join-Path $repoRoot 'cmd')
-)
+$sourceRoots = @('src', 'cmd')
 
 foreach ($root in $sourceRoots) {
-  if (-not (Test-Path -LiteralPath $root -PathType Container)) {
+  if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $root) -PathType Container)) {
     throw "Missing source root: $root"
   }
 }
 
-$files = foreach ($root in $sourceRoots) {
-  Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.mbt' |
-    Where-Object { $_.FullName -notmatch '[\\/]_build[\\/]' }
-}
+$files = @(Get-ChildItem -LiteralPath $repoRoot -Recurse -File |
+  Where-Object {
+    if ($_.Extension -ne '.mbt') { return }
+    $relative = $_.FullName.Substring($repoRoot.Length + 1)
+    return ((($relative -like 'src\*') -or ($relative -like 'cmd\*')) -and
+      ($relative -notmatch '[\\/]_build[\\/]'))
+  })
 
 $total = 0
 $production = 0

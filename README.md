@@ -68,7 +68,7 @@ Run the same checks locally as CI:
 ```text
 moon fmt --check
 moon check --deny-warn --target all
-moon test --deny-warn
+moon test --deny-warn --target all
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/source-metrics.ps1
 moon bench benchmarks
 ```
@@ -102,9 +102,9 @@ supported by the installed MoonBit toolchain.
 ## Continuous integration
 
 GitHub Actions runs stable MoonBit checks on Ubuntu, macOS, and Windows. It
-checks formatting, all supported compile targets, the default test target, and
-native tests on Unix runners. The workflow also verifies that formatting does
-not modify tracked source.
+checks formatting and all stable compile/test targets on Ubuntu, macOS, and
+Windows. The workflow also verifies that formatting does not modify tracked
+source.
 
 ## Publishing
 
